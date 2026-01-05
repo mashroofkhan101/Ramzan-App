@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasbeeh Counter</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:system-ui, sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#0b3d2e,#0f6b4a);
+    color:#fff;
+}
+
+.container{
+    width:100%;
+    max-width:380px;
+    padding:5vw;
+    background:rgba(255,255,255,0.12);
+    border-radius:24px;
+    text-align:center;
+    box-shadow:0 25px 50px rgba(0,0,0,.4);
+}
+
+h1{
+    font-size:22px;
+    margin-bottom:6px;
+}
+
+.zikr{
+    font-size:18px;
+    margin-bottom:16px;
+    color:#f5c76a;
+}
+
+.counter-ring{
+    width:min(70vw,260px);
+    height:min(70vw,260px);
+    border-radius:50%;
+    background:#062219;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 18px;
+    position:relative;
+}
+
+.count{
+    font-size:42px;
+    font-weight:700;
+}
+
+.target{
+    position:absolute;
+    bottom:18px;
+    font-size:13px;
+    opacity:.8;
+}
+
+.tap-btn{
+    width:100%;
+    padding:14px;
+    margin-top:10px;
+    font-size:18px;
+    border:none;
+    border-radius:35px;
+    background:#f5c76a;
+    color:#000;
+    cursor:pointer;
+}
+
+.tap-btn:active{
+    transform:scale(.97);
+}
+
+.controls{
+    display:flex;
+    gap:10px;
+    margin-top:12px;
+}
+
+.controls button{
+    flex:1;
+    padding:10px;
+    border:none;
+    border-radius:20px;
+    font-size:14px;
+    cursor:pointer;
+}
+
+.reset{
+    background:#ff4d4d;
+    color:#fff;
+}
+
+.set{
+    background:#1dd1a1;
+    color:#000;
+}
+
+.note{
+    margin-top:10px;
+    font-size:12px;
+    opacity:.75;
+}
+</style>
+</head>
+
+<body>
+    
+<div class="container">
+    <div style="text-align:center; margin:20px 0;">
+    <a href="index.html" 
+       style="text-decoration:none; 
+              background:#f5c76a; 
+              color:#000; 
+              padding:10px 18px; 
+              border-radius:12px; 
+              font-weight:600;
+              font-size:14px;
+              box-shadow:0 4px 8px rgba(0,0,0,.2);
+              transition:0.2s;">
+       ⬅ Back to Home
+    </a>
+</div>
+
+    <h1>📿 Tasbeeh Counter</h1>
+    <div class="zikr" id="zikr">SubhanAllah</div>
+
+    <div class="counter-ring">
+        <div class="count" id="count">0</div>
+        <div class="target" id="target">Target: 33</div>
+    </div>
+
+    <button class="tap-btn" onclick="increment()">Tap to Count</button>
+
+    <div class="controls">
+        <button class="reset" onclick="resetCount()">Reset</button>
+        <button class="set" onclick="changeZikr()">Change Zikr</button>
+    </div>
+
+    <div class="note">Allah ko yaad kijiye 🤍</div>
+    
+</div>
+
+<script>
+/* ===== ELEMENTS ===== */
+const countEl = document.getElementById("count");
+const targetEl = document.getElementById("target");
+const zikrEl   = document.getElementById("zikr");
+
+/* ===== DATA ===== */
+let count  = parseInt(localStorage.getItem("tasbeehCount"))  || 0;
+let target = parseInt(localStorage.getItem("tasbeehTarget")) || 33;
+let zikr   = localStorage.getItem("tasbeehZikr") || "SubhanAllah";
+
+/* ===== INIT ===== */
+countEl.innerText = count;
+targetEl.innerText = "Target: " + target;
+zikrEl.innerText = zikr;
+
+/* ===== FUNCTIONS ===== */
+function increment(){
+    count++;
+    countEl.innerText = count;
+    localStorage.setItem("tasbeehCount", count);
+
+    if(navigator.vibrate) navigator.vibrate(30);
+
+    if(count === target && navigator.vibrate){
+        navigator.vibrate([120,60,120]);
+    }
+}
+
+function resetCount(){
+    if(confirm("Reset counter?")){
+        count = 0;
+        countEl.innerText = 0;
+        localStorage.setItem("tasbeehCount",0);
+    }
+}
+
+function changeZikr(){
+    let newZikr = prompt("Zikr likhiye:", zikr);
+    if(newZikr){
+        zikr = newZikr;
+        zikrEl.innerText = zikr;
+        localStorage.setItem("tasbeehZikr", zikr);
+    }
+
+    let newTarget = prompt("Target set karein:", target);
+    if(newTarget && !isNaN(newTarget)){
+        target = parseInt(newTarget);
+        targetEl.innerText = "Target: " + target;
+        localStorage.setItem("tasbeehTarget", target);
+    }
+}
+</script>
+</body>
+</html>

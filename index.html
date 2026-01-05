@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Ramzan Mubarak</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background:#0b3d2e;
+    color:#ffffff;
+}
+
+/* HEADER */
+header{
+    padding:30px 15px;
+    text-align:center;
+    background:linear-gradient(135deg,#0b3d2e,#1e8449);
+}
+
+header h1{
+    margin:0;
+    font-size:2rem;
+}
+
+header p{
+    margin-top:8px;
+    font-size:1rem;
+    opacity:0.9;
+}
+
+/* SECTION */
+section{
+    padding:20px 12px;
+}
+
+/* CARD */
+.card{
+    background:#145a32;
+    border-radius:18px;
+    padding:18px;
+    margin-bottom:16px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.35);
+}
+
+.card h2{
+    margin:0 0 8px;
+    font-size:1.3rem;
+}
+
+.card p{
+    margin:0;
+    font-size:0.95rem;
+    opacity:0.9;
+}
+
+/* BUTTON */
+.btn{
+    display:block;
+    margin-top:12px;
+    padding:14px;
+    text-align:center;
+    background:#f1c40f;
+    color:#000;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:600;
+    font-size:1rem;
+}
+
+/* FOOTER */
+footer{
+    background:#072b1f;
+    padding:15px;
+    text-align:center;
+    font-size:0.85rem;
+    opacity:0.85;
+}
+/* nav bar */
+.navbar{
+    width:100%;
+    background:#0b3d2e;
+    box-shadow:0 4px 12px rgba(0,0,0,.3);
+}
+
+.nav-container{
+    max-width:1100px;
+    margin:auto;
+    padding:12px 16px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    color:#f5c76a;
+    font-size:18px;
+    font-weight:600;
+}
+
+nav{
+    display:flex;
+    gap:18px;
+}
+
+nav a{
+    color:#fff;
+    text-decoration:none;
+    font-size:14px;
+    padding:6px 10px;
+    border-radius:12px;
+}
+
+nav a:hover{
+    background:#f5c76a;
+    color:#000;
+}
+
+/* Mobile */
+.menu-toggle{
+    display:none;
+    font-size:22px;
+    color:#fff;
+    cursor:pointer;
+}
+
+@media(max-width:768px){
+    .menu-toggle{
+        display:block;
+    }
+
+    nav{
+        position:absolute;
+        top:60px;
+        left:0;
+        width:100%;
+        background:#0f6b4a;
+        flex-direction:column;
+        display:none;
+    }
+
+    nav a{
+        padding:14px;
+        border-bottom:1px solid rgba(255,255,255,.1);
+    }
+
+    nav.show{
+        display:flex;
+    }
+}
+
+
+/* DESKTOP */
+@media (min-width:768px){
+    section{
+        max-width:900px;
+        margin:auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌙 Ramzan Mubarak</h1>
+    <p>Sabr • Ibadat • Barkat ka Mahina</p>
+    <div id="namazClock" style="display:flex;align-items:center;gap:12px;font-family:system-ui,sans-serif;color:#fff;">
+    <div id="clock" style="font-size:16px;font-weight:600;background:rgba(0,0,0,.25);padding:6px 12px;border-radius:12px;"></div>
+    <button onclick="toggleAlarm()" style="background:#f5c76a;border:none;padding:4px 8px;border-radius:8px;font-size:12px;cursor:pointer;">Alarm</button>
+</div>
+</header>
+
+<header class="navbar">
+  <div class="nav-container">
+    <div class="logo">🕋 Ramzan App</div>
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <nav id="navMenu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+    </nav>
+  </div>
+</header>
+
+
+<section>
+
+    <div class="card">
+        <h2>⏰ Roza Timing</h2>
+        <p>Sehri aur Iftar ka sahi waqt dekhein</p>
+        <a href="roza-iftar.html" class="btn">View Timing</a>
+    </div>
+
+    <div class="card">
+        <h2>📿 zikr / Tasbeeh</h2>
+        <p>Allah ko Yaad kare</p>
+        <a href="tasbeeh.html" class="btn">Read Zikr</a>
+    </div>
+
+    <div class="card">
+        <h2>🕌 Namaz Time</h2>
+        <p>5 waqt ki namaz ka waqt</p>
+        <a href="namaz.html" class="btn">Check Namaz Time</a>
+    </div>
+
+    <div class="card">
+        <h2>🕋 Qibla finder</h2>
+        <p>Qibla direction kha hai</p>
+        <a href="Qibla.html" class="btn">Find Qibla</a>
+    </div>
+
+    <div class="card">
+        <h2>Calander</h2>
+        <p> Calander dekhein </p>
+        <a href="calender.html" class="btn">View Calender</a>
+    </div>
+
+    <div class="card">
+        <h2>🧮 Zakat Calculator</h2>
+        <p>Asaani se zakat calculate kare</p>
+        <a href="zakat.html" class="btn">Calculate Zakat</a>
+    </div>
+
+</section>
+
+<footer>
+    © 2026 Ramzan App • Duaon me yaad rakhein 🤲
+</footer>
+<script>
+    
+function toggleMenu(){
+    document.getElementById("navMenu").classList.toggle("show");
+}
+
+
+//  
+function updateClock(){
+    const now = new Date();
+    const h = String(now.getHours()).padStart(2,'0');
+    const m = String(now.getMinutes()).padStart(2,'0');
+    const s = String(now.getSeconds()).padStart(2,'0');
+
+    document.getElementById("clock").innerText = `${h}:${m}:${s}`;
+}
+setInterval(updateClock,1000);
+updateClock();
+
+// ================== Namaz Times ==================
+// Example: 24h format HH:MM
+const namazTimes = {
+    Fajr: "05:00",
+    Dhuhr: "12:30",
+    Asr: "16:00",
+    Maghrib: "18:45",
+    Isha: "20:00"
+};
+
+// Alarm enabled flag
+let alarmEnabled = true;
+function toggleAlarm(){
+    alarmEnabled = !alarmEnabled;
+    alert("Namaz Alarm " + (alarmEnabled ? "ON" : "OFF"));
+}
+
+// Audio for alarm (optional)
+const alarmAudio = new Audio("https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg");
+
+// Check every 10 seconds for Namaz time
+setInterval(()=>{
+    if(!alarmEnabled) return;
+
+    const now = new Date();
+    const current = String(now.getHours()).padStart(2,'0') + ":" + String(now.getMinutes()).padStart(2,'0');
+
+    for(const [name,time] of Object.entries(namazTimes)){
+        if(current === time){
+            alert("🕌 It's time for " + name + " Namaz!");
+            alarmAudio.play();
+        }
+    }
+},10000);
+</script>
+
+
+</script>
+
+</body>
+</html>

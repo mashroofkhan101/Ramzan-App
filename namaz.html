@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namaz Time (Hanafi)</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:system-ui, sans-serif;
+    background:#0b3d2e;
+    color:#fff;
+}
+header{
+    padding:22px 15px;
+    text-align:center;
+    background:linear-gradient(135deg,#0b3d2e,#1e8449);
+}
+header h1{margin:0;font-size:1.7rem}
+header p{font-size:.9rem;opacity:.9}
+
+section{padding:18px 14px}
+
+.card{
+    background:#145a32;
+    border-radius:18px;
+    padding:16px;
+    margin-bottom:14px;
+    box-shadow:0 6px 18px rgba(0,0,0,.35);
+}
+.card h2{
+    margin:0 0 8px;
+    font-size:1.2rem;
+    color:#f1c40f;
+}
+.time{
+    font-size:1.4rem;
+    font-weight:700;
+}
+.small{font-size:.85rem;opacity:.85}
+
+.badge{
+    display:inline-block;
+    padding:4px 10px;
+    background:#f1c40f;
+    color:#000;
+    border-radius:20px;
+    font-size:.75rem;
+    font-weight:600;
+}
+
+.notice{
+    background:#083c2a;
+    border-left:5px solid #f1c40f;
+    padding:12px;
+    border-radius:12px;
+    font-size:.85rem;
+    line-height:1.4;
+    margin-bottom:14px;
+}
+
+button{
+    margin-top:12px;
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    font-size:.9rem;
+    font-weight:600;
+    background:#f1c40f;
+    color:#000;
+}
+
+footer{
+    text-align:center;
+    padding:14px;
+    font-size:.8rem;
+    opacity:.8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🕌 Namaz Timings</h1>
+    <p id="location">Location select nahi hui</p>
+    <span class="badge">Hanafi Method</span><br>
+    <button onclick="getLocation()">📍 Location Detect Karein</button>
+    <div style="text-align:center; margin:20px 0;">
+    <a href="index.html" 
+       style="text-decoration:none; 
+              background:#f5c76a; 
+              color:#000; 
+              padding:10px 18px; 
+              border-radius:12px; 
+              font-weight:600;
+              font-size:14px;
+              box-shadow:0 4px 8px rgba(0,0,0,.2);
+              transition:0.2s;">
+       ⬅ Back to Home
+    </a>
+</div>
+
+</header>
+
+<section>
+
+<div class="notice">
+⏰ Namaz timings aapki <b>exact location</b> ke hisaab se calculate hoti hain.  
+Agar kabhi doubt ho to <b>local masjid</b> se tasdeeq zaroor karein.
+</div>
+
+<div class="card">
+<h2>🌙 Hijri Date</h2>
+<div class="time" id="hijri">--</div>
+</div>
+
+<div class="card">
+<h2>🕋 Fajr</h2>
+<div class="time" id="fajr">--:--</div>
+</div>
+
+<div class="card">
+<h2>☀️ Zuhr</h2>
+<div class="time" id="zuhr">--:--</div>
+</div>
+
+<div class="card">
+<h2>🌤️ Asr (Hanafi)</h2>
+<div class="time" id="asr">--:--</div>
+</div>
+
+<div class="card">
+<h2>🌇 Maghrib</h2>
+<div class="time" id="maghrib">--:--</div>
+</div>
+
+<div class="card">
+<h2>🌙 Isha</h2>
+<div class="time" id="isha">--:--</div>
+</div>
+
+<div class="card">
+<h2>⏳ Next Namaz</h2>
+<div class="time" id="next">--</div>
+<div class="small" id="countdown">--</div>
+</div>
+
+</section>
+
+<footer>
+© 2026 Ramzan App • Hafiz Mashroof
+</footer>
+
+<script>
+function getLocation(){
+    if(!navigator.geolocation){
+        alert("Location support nahi karta");
+        return;
+    }
+    document.getElementById("location").innerText = "Location detect ho rahi hai...";
+    navigator.geolocation.getCurrentPosition(success, error);
+}
+
+function success(pos){
+    const lat = pos.coords.latitude;
+    const lon = pos.coords.longitude;
+
+    fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`)
+    .then(r=>r.json())
+    .then(d=>{
+        const a=d.address;
+        const city = a.city || a.town || a.village || "Unknown City";
+        const state = a.state || "Unknown State";
+        const country = a.country || "";
+
+        document.getElementById("location").innerText =
+            city + ", " + state + (country ? ", " + country : "");
+    });
+
+    const today = new Date();
+    const date = today.getDate()+"-"+(today.getMonth()+1)+"-"+today.getFullYear();
+
+    fetch(`https://api.aladhan.com/v1/timings/${date}?latitude=${lat}&longitude=${lon}&method=2&school=1`)
+    .then(r=>r.json())
+    .then(data=>{
+        const t=data.data.timings;
+        fajr.innerText=t.Fajr;
+        zuhr.innerText=t.Dhuhr;
+        asr.innerText=t.Asr;
+        maghrib.innerText=t.Maghrib;
+        isha.innerText=t.Isha;
+
+        hijri.innerText =
+            data.data.date.hijri.day+" "+
+            data.data.date.hijri.month.en+" "+
+            data.data.date.hijri.year+" AH";
+
+        nextPrayer(t);
+    });
+}
+
+function nextPrayer(t){
+    const order = [
+        {name:"Fajr", key:"Fajr"},
+        {name:"Zuhr", key:"Dhuhr"},
+        {name:"Asr", key:"Asr"},
+        {name:"Maghrib", key:"Maghrib"},
+        {name:"Isha", key:"Isha"}
+    ];
+
+    const now = new Date();
+    let found = false;
+
+    for(let p of order){
+        const cleanTime = t[p.key].split(" ")[0]; // FIX 1
+        const parts = cleanTime.split(":");
+
+        const time = new Date();
+        time.setHours(parseInt(parts[0]), parseInt(parts[1]), 0, 0);
+
+        if(time > now){
+            document.getElementById("next").innerText = p.name;
+            countdown(time);
+            found = true;
+            break;
+        }
+    }
+
+    // FIX 2: Agar saari namaz nikal chuki ho
+    if(!found){
+        document.getElementById("next").innerText = "Fajr (Tomorrow)";
+        const fajrTime = t.Fajr.split(" ")[0].split(":");
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        tomorrow.setHours(parseInt(fajrTime[0]), parseInt(fajrTime[1]), 0, 0);
+        countdown(tomorrow);
+    }
+}
+
+
+let timerInterval;
+
+function countdown(target){
+    clearInterval(timerInterval);
+
+    timerInterval = setInterval(()=>{
+        const diff = target - new Date();
+        if(diff <= 0){
+            clearInterval(timerInterval);
+            return;
+        }
+        const h = Math.floor(diff/3600000);
+        const m = Math.floor((diff%3600000)/60000);
+        const s = Math.floor((diff%60000)/1000);
+        document.getElementById("countdown").innerText =
+            h+"h "+m+"m "+s+"s baqi";
+    },1000);
+}
+
+
+function error(){
+    alert("Location allow karein");
+}
+</script>
+
+</body>
+</html>
